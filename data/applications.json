@@ -1,0 +1,4 @@
+[
+  {"id":"aiquiz","name":"AI Quiz Generator","category":"education","description":"Tạo đề và tổ chức làm bài thi Toán, Tiếng Anh.","url":"https://huytest2026.github.io/AIQuizGenerator/","icon":"graduation-cap","source":"manual","repo":"https://github.com/huytest2026/AIQuizGenerator","enabled":true,"favorite":false,"openMode":"tab"},
+  {"id":"giapha","name":"Cây gia phả","category":"personal","description":"Ứng dụng quản lý và tra cứu cây gia phả.","url":"https://huytest2026.github.io/gia-pha-web/","icon":"users","source":"manual","repo":"https://github.com/huytest2026/gia-pha-web","enabled":true,"favorite":false,"openMode":"tab"}
+]
