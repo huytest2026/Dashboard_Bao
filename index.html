@@ -1,11 +1,448 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b32"><title>DIGITAL WORKSPACE – SỐ HÓA CÔNG VIỆC</title><link rel="stylesheet" href="assets/css/dashboard.css"><script src="https://unpkg.com/lucide@latest"></script></head><body>
-<div class="shell"><aside class="sidebar" id="sidebar"><div class="brand"><div class="brandmark"><i data-lucide="workflow"></i></div><div><b>DIGITAL<br>WORKSPACE</b><small>SỐ HÓA CÔNG VIỆC</small></div></div><div class="workspace">● &nbsp; Không gian làm việc</div><nav><label>ĐIỀU HÀNH</label><button class="nav active" data-page="overview"><i data-lucide="layout-dashboard"></i>Tổng quan</button><button class="nav" data-page="apps"><i data-lucide="grid-2x2"></i>Tất cả ứng dụng <span id="navCount">0</span></button><button class="nav" data-page="favorites"><i data-lucide="star"></i>Yêu thích</button><button class="nav" data-page="recent"><i data-lucide="history"></i>Truy cập gần đây</button><label>QUẢN LÝ</label><button class="nav" data-page="github"><i data-lucide="github"></i>Kết nối GitHub</button><button class="nav" data-page="manage"><i data-lucide="settings-2"></i>Quản lý ứng dụng</button></nav><div class="sidefoot"><b>Không gian số của bạn</b><p>Kết nối và quản lý các công cụ làm việc tại một nơi.</p><small>© 2026 DIGITAL WORKSPACE</small></div></aside>
-<main><header class="topbar"><button id="menuBtn" class="mobile icon"><i data-lucide="menu"></i></button><div class="crumb">Digital Workspace <span>›</span> <b id="crumb">Tổng quan</b></div><div class="topright"><input id="globalSearch" placeholder="⌕  Tìm ứng dụng..."/><span id="today"></span></div></header>
-<section class="page active" id="page-overview"><div class="heading"><div><small>WORKSPACE OVERVIEW</small><h1>Trung tâm điều hành</h1><p>Kết nối ứng dụng, quản lý công việc và truy cập nhanh trong một không gian.</p></div><button class="primary" id="addQuick">＋ Thêm ứng dụng</button></div><div class="stats"><article><small>TỔNG ỨNG DỤNG</small><b id="sTotal">0</b><span>Trong danh mục</span></article><article><small>ĐÃ CÓ ĐƯỜNG DẪN</small><b id="sLinked">0</b><span>Sẵn sàng truy cập</span></article><article><small>YÊU THÍCH</small><b id="sFav">0</b><span>Đã ghim</span></article><article><small>TRUY CẬP GẦN ĐÂY</small><b id="sRecent">0</b><span>Trên trình duyệt này</span></article></div><div class="columns"><section class="panel"><div class="panelhead"><div><small>YOUR WORKSPACE</small><h2>Truy cập nhanh</h2></div><button class="linkbtn" data-goto="apps">Xem tất cả →</button></div><div id="quick" class="cards"></div><div id="quickEmpty" class="empty" hidden>Chưa có ứng dụng. Hãy thêm ứng dụng hoặc kết nối GitHub.</div></section><aside class="panel activity"><div class="panelhead"><div><small>ACTIVITY</small><h2>Truy cập gần đây</h2></div></div><div id="recentMini"></div><div class="callout"><i data-lucide="github"></i><h3>Đồng bộ repository</h3><p>Khám phá repository GitHub và chọn dự án muốn đưa vào Dashboard.</p><button data-goto="github">Kết nối GitHub →</button></div></aside></div></section>
-<section class="page" id="page-apps"><div class="heading"><div><small>APPLICATION CENTER</small><h1>Tất cả ứng dụng</h1><p>Danh mục ứng dụng từ GitHub, Google Apps Script và các nền tảng khác.</p></div><button class="primary" id="addApps">＋ Thêm ứng dụng</button></div><div class="toolbar"><input id="appSearch" placeholder="Tìm tên, mô tả, repository..."><select id="catFilter"><option value="all">Tất cả danh mục</option><option value="infrastructure">Quản lý hạ tầng</option><option value="assets">Quản lý tài sản</option><option value="education">Đào tạo – học tập</option><option value="personal">Tiện ích cá nhân</option><option value="other">Khác</option></select><select id="srcFilter"><option value="all">Mọi nguồn</option><option value="github">GitHub</option><option value="manual">Thủ công</option><option value="apps-script">Apps Script</option></select></div><div id="allApps" class="cards"></div><div id="allEmpty" class="empty" hidden>Không tìm thấy ứng dụng phù hợp.</div></section>
-<section class="page" id="page-favorites"><div class="heading"><div><small>YOUR SHORTCUTS</small><h1>Ứng dụng yêu thích</h1><p>Các ứng dụng được ghim để truy cập nhanh.</p></div></div><div id="favApps" class="cards"></div><div id="favEmpty" class="empty" hidden>Chưa có ứng dụng yêu thích.</div></section>
-<section class="page" id="page-recent"><div class="heading"><div><small>RECENT ACTIVITY</small><h1>Truy cập gần đây</h1><p>Lịch sử mở ứng dụng trên trình duyệt hiện tại.</p></div><button class="secondary" id="clearRecent">Xóa lịch sử</button></div><div class="panel tablewrap"><table><thead><tr><th>ỨNG DỤNG</th><th>NGUỒN</th><th>THỜI GIAN</th><th></th></tr></thead><tbody id="recentRows"></tbody></table><div id="recentEmpty" class="empty">Chưa có lịch sử truy cập.</div></div></section>
-<section class="page" id="page-github"><div class="heading"><div><small>GITHUB INTEGRATION</small><h1>Kết nối GitHub</h1><p>Tìm repository, xem trạng thái Pages và nhập dự án vào Dashboard.</p></div><b class="githubLabel"><i data-lucide="github"></i> GitHub REST API</b></div><div class="columns gitcols"><div class="panel formpanel"><h2>Khám phá repository</h2><p>Nhập tài khoản GitHub để lấy danh sách repository.</p><label>Tên tài khoản GitHub</label><input id="ghOwner" value="huytest2026" placeholder="username"><label>Personal Access Token <em>(tùy chọn – chỉ cần cho repository riêng tư)</em></label><input id="ghToken" type="password" placeholder="GitHub token"><div class="security">♢ Token chỉ giữ trong bộ nhớ trang hiện tại, không lưu vào localStorage hay file mã nguồn. Chỉ dùng token có quyền đọc cần thiết.</div><button class="primary" id="fetchRepos">↻ Lấy danh sách repository</button><button class="secondary" id="clearToken">Xóa token</button><p id="ghStatus" class="status">Có thể tải repository công khai mà không cần token.</p></div><div class="panel infopanel"><h3>Cách hoạt động</h3><ol><li>Nhập username GitHub.</li><li>Nhấn lấy danh sách repository.</li><li>Chọn dự án muốn thêm vào Dashboard.</li><li>Kiểm tra URL ứng dụng trước khi lưu.</li></ol><p><b>Lưu ý:</b> Repository không bật Pages vẫn thêm được, nhưng cần nhập URL triển khai riêng, ví dụ Apps Script Web App.</p><a href="https://docs.github.com/en/rest/repos/repos#list-repositories-for-a-user" target="_blank" rel="noopener">Tài liệu GitHub API ↗</a></div></div><div id="repoTools" class="repoTools" hidden><h2>Repository tìm thấy <span id="repoCount"></span></h2><input id="repoSearch" placeholder="Lọc repository..."></div><div id="repoList" class="repoList"></div></section>
-<section class="page" id="page-manage"><div class="heading"><div><small>WORKSPACE ADMIN</small><h1>Quản lý ứng dụng</h1><p>Chỉnh sửa đường dẫn, danh mục và trạng thái hiển thị.</p></div><button class="primary" id="addManage">＋ Thêm ứng dụng</button></div><div class="panel tablewrap"><table><thead><tr><th>ỨNG DỤNG</th><th>DANH MỤC</th><th>NGUỒN</th><th>TRẠNG THÁI</th><th>THAO TÁC</th></tr></thead><tbody id="manageRows"></tbody></table><div id="manageEmpty" class="empty">Chưa có ứng dụng.</div></div><div class="panel backup"><div><b>Sao lưu danh mục</b><p>Xuất hoặc nhập danh mục ứng dụng bằng JSON.</p></div><div><button class="secondary" id="exportJson">↓ Xuất JSON</button><label class="secondary filebtn">↑ Nhập JSON<input id="importJson" type="file" accept=".json,application/json" hidden></label></div></div></section>
-<footer>© 2026 DIGITAL WORKSPACE <span>SỐ HÓA CÔNG VIỆC · KẾT NỐI VÀ ĐIỀU HÀNH</span></footer></main></div>
-<div class="overlay" id="modal" hidden><form class="modal" id="appForm"><div class="modalhead"><div><small>APPLICATION CONFIGURATION</small><h2 id="modalTitle">Thêm ứng dụng</h2></div><button type="button" class="icon" id="closeModal">✕</button></div><input type="hidden" id="editId"><div class="formgrid"><label>Tên ứng dụng *<input id="fName" required maxlength="80"></label><label class="wide">URL ứng dụng *<input id="fUrl" type="url" required placeholder="https://..."></label><label>Danh mục<select id="fCat"><option value="infrastructure">Quản lý hạ tầng</option><option value="assets">Quản lý tài sản</option><option value="education">Đào tạo – học tập</option><option value="personal">Tiện ích cá nhân</option><option value="other">Khác</option></select></label><label>Nguồn<select id="fSource"><option value="manual">Thủ công</option><option value="github">GitHub</option><option value="apps-script">Google Apps Script</option></select></label><label>Biểu tượng<select id="fIcon"><option value="app-window">Ứng dụng</option><option value="network">Hạ tầng</option><option value="package">Tài sản</option><option value="graduation-cap">Đào tạo</option><option value="users">Cá nhân</option><option value="map">Bản đồ</option><option value="qr-code">QR</option><option value="workflow">Quy trình</option></select></label><label>Cách mở<select id="fMode"><option value="tab">Tab mới</option><option value="same">Tab hiện tại</option></select></label><label class="wide">Mô tả<textarea id="fDesc" rows="2"></textarea></label><label class="wide">Repository URL<input id="fRepo" placeholder="https://github.com/owner/repo"></label></div><div class="checks"><label><input id="fEnabled" type="checkbox" checked> Hiển thị trên Dashboard</label><label><input id="fFavorite" type="checkbox"> Yêu thích</label></div><div class="modalactions"><button type="button" class="secondary" id="cancelModal">Hủy</button><button class="primary" type="submit">Lưu ứng dụng</button></div></form></div><div id="toast" class="toast"></div><script src="assets/js/app.js"></script></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1628">
+  <title>DIGITAL WORKSPACE – SỐ HÓA CÔNG VIỆC</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #0b1628;
+      --surface: #13243f;
+      --card: #1b3154;
+      --ink: #e2e8f0;
+      --muted: #94a3b8;
+      --line: #2b4c76;
+      --blue: #2563eb;
+      --blue2: #60a5fa;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 80% 0%, rgba(56, 189, 248, 0.16), transparent 45%), linear-gradient(180deg, #0b1628 0%, #091220 100%);
+      color: var(--ink);
+      font: 13px/1.45 'Be Vietnam Pro', Arial, sans-serif;
+    }
+
+    .shell { min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed; inset: 0 auto 0 0; width: 230px;
+      background: linear-gradient(165deg, #0d1d36 0%, #081120 75%);
+      color: #dce8fa; padding: 18px 14px;
+      display: flex; flex-direction: column; z-index: 10;
+      border-right: 1px solid #1e3a5f;
+    }
+    .brand { display: flex; gap: 10px; align-items: center; padding: 0 4px 16px; }
+    .brandmark {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(145deg, #60a5fa, #2563eb);
+      display: grid; place-items: center;
+    }
+    .brandmark svg { width: 18px; color: #fff; }
+    .brand b { font-size: 14px; line-height: 1.1; color: #fff; }
+    .brand small { display: block; font-size: 8px; letter-spacing: 1px; color: #9bb6dc; margin-top: 3px; }
+    .workspace {
+      background: #152a4a; border: 1px solid #2c4e7a; border-radius: 8px;
+      padding: 9px 11px; font-size: 11px; margin-bottom: 14px; color: #d7e6fa;
+    }
+    .workspace:first-letter { color: #34d399; }
+    nav { display: flex; flex-direction: column; gap: 4px; }
+    nav label { font-size: 9px; letter-spacing: 1.2px; color: #7893b9; font-weight: 700; padding: 8px 8px 4px; }
+    .nav {
+      height: 36px; border: 1px solid transparent; background: none; color: #b4c5df;
+      border-radius: 8px; display: flex; align-items: center; gap: 10px; padding: 0 10px;
+      font: inherit; font-size: 12px; text-align: left; cursor: pointer;
+    }
+    .nav svg { width: 16px; }
+    .nav:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+    .nav.active { background: linear-gradient(100deg, #2563eb, #1d4ed8); border-color: #60a5fa; color: #fff; }
+    .nav span { margin-left: auto; background: rgba(255, 255, 255, 0.16); padding: 2px 7px; border-radius: 20px; font-size: 10px; }
+    .sidefoot { margin-top: auto; border-top: 1px solid rgba(255, 255, 255, 0.14); padding: 12px 4px 0; }
+    .sidefoot b { font-size: 11px; color: #eaf2ff; }
+    .sidefoot p { font-size: 10px; color: #9cb0ce; margin: 4px 0; }
+    .sidefoot small { font-size: 9px; color: #718bad; }
+
+    /* Main & Topbar */
+    main { margin-left: 230px; padding: 0 24px; min-height: 100vh; }
+    .topbar {
+      height: 54px; border-bottom: 1px solid #1e3a5f;
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 0 -24px; padding: 0 24px;
+      background: rgba(13, 25, 45, 0.92); position: sticky; top: 0; z-index: 5;
+      backdrop-filter: blur(12px);
+    }
+    .crumb { font-size: 12px; color: #94a3b8; }
+    .crumb span { padding: 0 6px; color: #475569; }
+    .crumb b { color: #f8fafc; }
+    .topright { display: flex; align-items: center; gap: 12px; }
+    .topright input, .toolbar input, .repoTools input {
+      border: 1px solid #2b4c76; border-radius: 8px; padding: 7px 11px;
+      font: inherit; font-size: 11px; outline: 0; background: #11223b; color: #f8fafc;
+    }
+    .topright input { width: 200px; }
+    .topright span { font-size: 11px; color: #cbd5e1; }
+    .mobile { display: none; }
+
+    /* Page Control */
+    .page { display: none; padding: 18px 0; max-width: 1500px; margin: auto; }
+    .page.active { display: block; }
+
+    .heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 16px; }
+    .heading small, .panelhead small, .modalhead small { font-size: 9px; letter-spacing: 1.2px; color: #60a5fa; font-weight: 800; }
+    .heading h1 { font-size: 22px; margin: 3px 0; color: #f8fafc; }
+    .heading p { font-size: 12px; color: #94a3b8; margin: 0; }
+
+    .primary, .secondary {
+      min-height: 34px; border-radius: 8px; padding: 0 13px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font: inherit; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .primary { border: 1px solid #60a5fa; background: linear-gradient(110deg, #3b82f6, #1d4ed8); color: #fff; }
+    .secondary { border: 1px solid #2b4c76; background: #13243f; color: #dbeafe; }
+
+    /* 4 Ô Thống Kê */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stats article, .panel {
+      background: linear-gradient(180deg, #13243f 0%, #0f1d33 100%);
+      border: 1.5px solid #2b4c76; border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    }
+    .stats article { padding: 12px 15px; border-top: 3px solid #38bdf8; }
+    .stats article:nth-child(2) { border-top-color: #34d399; }
+    .stats article:nth-child(3) { border-top-color: #fbbf24; }
+    .stats article:nth-child(4) { border-top-color: #a78bfa; }
+    .stats small { display: block; font-size: 9px; color: #94a3b8; font-weight: 700; }
+    .stats b { display: block; font-size: 24px; margin: 4px 0 2px; color: #f8fafc; }
+    .stats span { font-size: 10px; color: #7c93b2; }
+
+    /* Bố cục 2 cột */
+    .columns { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(260px, 0.8fr); gap: 14px; align-items: start; }
+    .panel { padding: 15px; }
+    .panelhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .panelhead h2 { font-size: 15px; margin: 2px 0 0; color: #f8fafc; }
+    .linkbtn { border: 0; background: none; color: #60a5fa; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+
+    /* Lưới 4 thẻ ứng dụng */
+    .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
+    .appcard {
+      border: 1.5px solid #3b6396; border-radius: 10px; padding: 12px;
+      background: linear-gradient(180deg, #1b3154 0%, #152744 100%);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      position: relative; overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+    .appcard:before {
+      content: ''; position: absolute; inset: 0 0 auto; height: 3px;
+      background: linear-gradient(90deg, #38bdf8, #3b82f6);
+    }
+    .appcard:hover { border-color: #60a5fa; transform: translateY(-2px); }
+    .apphead { display: flex; justify-content: space-between; align-items: center; }
+    .appicon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: rgba(56, 189, 248, 0.15); color: #7dd3fc;
+      display: grid; place-items: center; border: 1px solid rgba(125, 211, 252, 0.25);
+    }
+    .appicon svg { width: 15px; }
+    .appicon.assets { background: rgba(52, 211, 153, 0.15); color: #6ee7b7; border-color: rgba(110, 231, 183, 0.25); }
+    .appicon.education { background: rgba(167, 139, 250, 0.15); color: #c4b5fd; border-color: rgba(196, 181, 253, 0.25); }
+    .appicon.personal { background: rgba(251, 191, 36, 0.15); color: #fcd34d; border-color: rgba(252, 211, 77, 0.25); }
+
+    .star {
+      border: 1px solid #2b4c76; background: #0f1d33; color: #64748b;
+      width: 24px; height: 24px; border-radius: 6px; font-size: 13px; cursor: pointer;
+    }
+    .star.on { color: #fbbf24; background: rgba(251, 191, 36, 0.15); border-color: rgba(251, 191, 36, 0.45); }
+
+    .appcard h3 { font-size: 13px; margin: 9px 0 4px; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .appcard p {
+      font-size: 10.5px; color: #cbd5e1; line-height: 1.4; min-height: 28px; margin: 0;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .appbottom {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid rgba(148, 163, 184, 0.2); margin-top: 9px; padding-top: 7px;
+    }
+    .appbottom small { font-size: 9.5px; color: #94a3b8; background: #0f1d33; padding: 2px 6px; border-radius: 5px; border: 1px solid #254063; }
+    .appbottom a { font-size: 10.5px; color: #93c5fd; text-decoration: none; font-weight: 700; }
+    .appbottom a:hover { color: #fff; text-decoration: underline; }
+
+    .appactions { display: flex; gap: 5px; margin-top: 7px; }
+    .appactions button {
+      border: 1px solid #3b6396; background: #0f1d33; color: #e2e8f0;
+      border-radius: 5px; padding: 3px 8px; font-size: 9.5px; cursor: pointer;
+    }
+    .appactions button:hover { background: #2563eb; border-color: #60a5fa; color: #fff; }
+
+    /* Cột Truy cập gần đây */
+    .recentitem {
+      display: flex; align-items: center; gap: 9px; padding: 8px 10px;
+      margin-bottom: 7px; background: #172b4b; border: 1px solid #2d4f7a; border-radius: 8px;
+    }
+    .recentitem > i {
+      width: 26px; height: 26px; border-radius: 7px; background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .recentitem > i svg { width: 13px; }
+    .recentitem b { font-size: 11px; display: block; color: #f1f5f9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .recentitem small { font-size: 9.5px; color: #94a3b8; }
+
+    .callout {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%);
+      border: 1px solid #93c5fd; border-radius: 10px; padding: 13px; color: #fff; margin-top: 12px;
+    }
+    .callout svg { width: 18px; color: #fff; }
+    .callout h3 { font-size: 13px; margin: 6px 0 4px; }
+    .callout p { font-size: 10.5px; color: #e0f2fe; line-height: 1.45; margin: 0 0 9px; }
+    .callout button { border: 0; background: #fff; color: #0f294d; border-radius: 6px; padding: 7px 11px; font-size: 10.5px; font-weight: 800; cursor: pointer; }
+
+    /* Các thành phần phụ */
+    .toolbar { display: flex; gap: 8px; margin-bottom: 14px; }
+    .toolbar input { flex: 1; max-width: 400px; }
+    .toolbar select { border: 1px solid #2b4c76; border-radius: 8px; padding: 0 10px; background: #11223b; color: #e2e8f0; font: inherit; font-size: 11px; }
+    .empty { text-align: center; padding: 24px; color: #94a3b8; font-size: 11px; }
+    .tablewrap { overflow: auto; padding: 0; }
+    table { width: 100%; border-collapse: collapse; min-width: 650px; }
+    th { text-align: left; padding: 11px 14px; background: #0d1a30; color: #94a3b8; font-size: 9.5px; }
+    td { padding: 10px 14px; border-top: 1px solid #1e3a5f; font-size: 11px; color: #cbd5e1; }
+    td:first-child { color: #f8fafc; font-weight: 600; }
+    .rowactions button { border: 1px solid #2b4c76; background: #13243f; border-radius: 6px; padding: 4px 8px; margin-right: 4px; cursor: pointer; color: #e2e8f0; }
+    .githubLabel { display: flex; align-items: center; gap: 8px; color: #cbd5e1; font-size: 11px; }
+    .githubLabel svg { width: 18px; }
+    .gitcols { grid-template-columns: 1.4fr 0.8fr; }
+    .formpanel h2 { font-size: 14px; margin: 0 0 4px; color: #f8fafc; }
+    .formpanel > p { font-size: 11px; color: #94a3b8; margin: 0 0 12px; }
+    .formpanel label { display: block; font-size: 11px; font-weight: 700; margin: 10px 0 5px; color: #cbd5e1; }
+    .formpanel input { width: 100%; height: 36px; border: 1px solid #2b4c76; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 11px; background: #11223b; color: #f8fafc; }
+    .security { font-size: 10px; line-height: 1.5; background: rgba(59, 130, 246, 0.14); color: #bfdbfe; padding: 10px; border-radius: 8px; margin: 12px 0; border: 1px solid rgba(96, 165, 250, 0.35); }
+    .status { font-size: 10px; color: #94a3b8; margin: 10px 0 0; }
+    .infopanel h3 { font-size: 13px; color: #f8fafc; }
+    .infopanel ol { font-size: 11px; line-height: 1.9; color: #cbd5e1; padding-left: 18px; }
+    .infopanel p { font-size: 10px; line-height: 1.55; background: rgba(251, 191, 36, 0.14); padding: 10px; border-radius: 8px; color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.3); }
+    .infopanel a { font-size: 10px; color: #93c5fd; text-decoration: none; }
+    .repoTools { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 12px; }
+    .repoTools h2 { font-size: 14px; color: #f8fafc; }
+    .repoTools span { background: rgba(59, 130, 246, 0.2); color: #93c5fd; padding: 3px 8px; border-radius: 10px; font-size: 10px; }
+    .repoList { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .repo { background: #13243f; border: 1.5px solid #2b4c76; border-radius: 10px; padding: 12px; }
+    .repo b { font-size: 11px; color: #f8fafc; }
+    .repo p { font-size: 10px; color: #cbd5e1; min-height: 24px; line-height: 1.4; margin: 4px 0 6px; }
+    .repo small { font-size: 9px; color: #94a3b8; }
+    .repo button { float: right; border: 1px solid #3b6396; background: #1b3154; color: #93c5fd; border-radius: 6px; padding: 5px 9px; font-size: 9.5px; cursor: pointer; }
+    .repo button.added { color: #6ee7b7; background: rgba(16, 185, 129, 0.18); border-color: rgba(52, 211, 153, 0.45); }
+    .backup { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+    .backup b { font-size: 11.5px; color: #f8fafc; }
+    .backup p { font-size: 10px; color: #94a3b8; margin: 2px 0 0; }
+    .filebtn { display: inline-flex; align-items: center; cursor: pointer; }
+
+    .overlay { position: fixed; inset: 0; background: rgba(4, 10, 20, 0.78); backdrop-filter: blur(5px); z-index: 30; display: grid; place-items: center; padding: 14px; }
+    .overlay[hidden] { display: none; }
+    .modal { width: min(540px, 100%); max-height: 92vh; overflow: auto; background: #13243f; border: 1.5px solid #3b6396; border-radius: 14px; padding: 20px; color: #e2e8f0; }
+    .modalhead { display: flex; justify-content: space-between; margin-bottom: 14px; }
+    .modalhead h2 { font-size: 16px; margin: 3px 0; color: #f8fafc; }
+    .icon { border: 0; background: none; cursor: pointer; color: #e2e8f0; }
+    .formgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .formgrid label { font-size: 10px; font-weight: 700; color: #cbd5e1; display: flex; flex-direction: column; gap: 4px; }
+    .formgrid input, .formgrid select, .formgrid textarea { border: 1px solid #2b4c76; border-radius: 7px; padding: 8px; font: inherit; font-size: 11px; width: 100%; background: #0d1a30; color: #f8fafc; }
+    .wide { grid-column: span 2; }
+    .checks { display: flex; gap: 16px; margin: 12px 0; font-size: 10px; color: #cbd5e1; }
+    .modalactions { display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid #2b4c76; padding-top: 12px; }
+    .toast { position: fixed; right: 16px; bottom: 16px; background: #1d4ed8; color: #fff; padding: 10px 14px; border: 1px solid #93c5fd; border-radius: 8px; z-index: 40; font-size: 11px; opacity: 0; transition: 0.2s; pointer-events: none; }
+    .toast.show { opacity: 1; }
+    footer { display: flex; justify-content: space-between; border-top: 1px solid #1e3a5f; padding: 14px 0 18px; margin-top: 20px; color: #7c93b2; font-size: 10px; }
+
+    @media (max-width: 1220px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 1050px) { .sidebar { width: 205px; } main { margin-left: 205px; padding: 0 18px; } .topbar { margin: 0 -18px; padding: 0 18px; } .columns { grid-template-columns: 1fr; } .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { .sidebar { transform: translateX(-100%); transition: 0.25s; width: 245px; } .sidebar.open { transform: translateX(0); } main { margin-left: 0; padding: 0 12px; } .topbar { margin: 0 -12px; padding: 0 12px; height: 50px; } .mobile { display: block; } .stats { grid-template-columns: repeat(2, 1fr); } .cards, .repoList { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 430px) { .cards, .repoList, .formgrid { grid-template-columns: 1fr; } .wide { grid-column: span 1; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brandmark"><i data-lucide="workflow"></i></div>
+        <div><b>DIGITAL<br>WORKSPACE</b><small>SỐ HÓA CÔNG VIỆC</small></div>
+      </div>
+      <div class="workspace">● &nbsp; Không gian làm việc</div>
+      <nav>
+        <label>ĐIỀU HÀNH</label>
+        <button class="nav active" data-page="overview"><i data-lucide="layout-dashboard"></i>Tổng quan</button>
+        <button class="nav" data-page="apps"><i data-lucide="grid-2x2"></i>Tất cả ứng dụng <span id="navCount">0</span></button>
+        <button class="nav" data-page="favorites"><i data-lucide="star"></i>Yêu thích</button>
+        <button class="nav" data-page="recent"><i data-lucide="history"></i>Truy cập gần đây</button>
+        <label>QUẢN LÝ</label>
+        <button class="nav" data-page="github"><i data-lucide="github"></i>Kết nối GitHub</button>
+        <button class="nav" data-page="manage"><i data-lucide="settings-2"></i>Quản lý ứng dụng</button>
+      </nav>
+      <div class="sidefoot">
+        <b>Không gian số của bạn</b>
+        <p>Kết nối và quản lý các công cụ làm việc tại một nơi.</p>
+        <small>© 2026 DIGITAL WORKSPACE</small>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button id="menuBtn" class="mobile icon"><i data-lucide="menu"></i></button>
+        <div class="crumb">Digital Workspace <span>›</span> <b id="crumb">Tổng quan</b></div>
+        <div class="topright">
+          <input id="globalSearch" placeholder="⌕  Tìm ứng dụng..." />
+          <span id="today"></span>
+        </div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="heading">
+          <div>
+            <small>WORKSPACE OVERVIEW</small>
+            <h1>Trung tâm điều hành</h1>
+            <p>Kết nối ứng dụng, quản lý công việc và truy cập nhanh trong một không gian.</p>
+          </div>
+          <button class="primary" id="addQuick">＋ Thêm ứng dụng</button>
+        </div>
+
+        <div class="stats">
+          <article><small>TỔNG ỨNG DỤNG</small><b id="sTotal">0</b><span>Trong danh mục</span></article>
+          <article><small>ĐÃ CÓ ĐƯỜNG DẪN</small><b id="sLinked">0</b><span>Sẵn sàng truy cập</span></article>
+          <article><small>YÊU THÍCH</small><b id="sFav">0</b><span>Đã ghim</span></article>
+          <article><small>TRUY CẬP GẦN ĐÂY</small><b id="sRecent">0</b><span>Trên trình duyệt này</span></article>
+        </div>
+
+        <div class="columns">
+          <section class="panel">
+            <div class="panelhead">
+              <div><small>YOUR WORKSPACE</small><h2>Truy cập nhanh</h2></div>
+              <button class="linkbtn" data-goto="apps">Xem tất cả →</button>
+            </div>
+            <div id="quick" class="cards"></div>
+            <div id="quickEmpty" class="empty" hidden>Chưa có ứng dụng. Hãy thêm ứng dụng hoặc kết nối GitHub.</div>
+          </section>
+
+          <aside class="panel activity">
+            <div class="panelhead"><div><small>ACTIVITY</small><h2>Truy cập gần đây</h2></div></div>
+            <div id="recentMini"></div>
+            <div class="callout">
+              <i data-lucide="github"></i>
+              <h3>Đồng bộ repository</h3>
+              <p>Khám phá repository GitHub và chọn dự án muốn đưa vào Dashboard.</p>
+              <button data-goto="github">Kết nối GitHub →</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-apps">
+        <div class="heading">
+          <div><small>APPLICATION CENTER</small><h1>Tất cả ứng dụng</h1><p>Danh mục ứng dụng từ GitHub, Google Apps Script và các nền tảng khác.</p></div>
+          <button class="primary" id="addApps">＋ Thêm ứng dụng</button>
+        </div>
+        <div class="toolbar">
+          <input id="appSearch" placeholder="Tìm tên, mô tả, repository...">
+          <select id="catFilter">
+            <option value="all">Tất cả danh mục</option>
+            <option value="infrastructure">Quản lý hạ tầng</option>
+            <option value="assets">Quản lý tài sản</option>
+            <option value="education">Đào tạo – học tập</option>
+            <option value="personal">Tiện ích cá nhân</option>
+            <option value="other">Khác</option>
+          </select>
+          <select id="srcFilter">
+            <option value="all">Mọi nguồn</option>
+            <option value="github">GitHub</option>
+            <option value="manual">Thủ công</option>
+            <option value="apps-script">Apps Script</option>
+          </select>
+        </div>
+        <div id="allApps" class="cards"></div>
+        <div id="allEmpty" class="empty" hidden>Không tìm thấy ứng dụng phù hợp.</div>
+      </section>
+
+      <section class="page" id="page-favorites">
+        <div class="heading"><div><small>YOUR SHORTCUTS</small><h1>Ứng dụng yêu thích</h1><p>Các ứng dụng được ghim để truy cập nhanh.</p></div></div>
+        <div id="favApps" class="cards"></div>
+        <div id="favEmpty" class="empty" hidden>Chưa có ứng dụng yêu thích.</div>
+      </section>
+
+      <section class="page" id="page-recent">
+        <div class="heading"><div><small>RECENT ACTIVITY</small><h1>Truy cập gần đây</h1><p>Lịch sử mở ứng dụng trên trình duyệt hiện tại.</p></div><button class="secondary" id="clearRecent">Xóa lịch sử</button></div>
+        <div class="panel tablewrap">
+          <table><thead><tr><th>ỨNG DỤNG</th><th>NGUỒN</th><th>THỜI GIAN</th><th></th></tr></thead><tbody id="recentRows"></tbody></table>
+          <div id="recentEmpty" class="empty">Chưa có lịch sử truy cập.</div>
+        </div>
+      </section>
+
+      <section class="page" id="page-github">
+        <div class="heading"><div><small>GITHUB INTEGRATION</small><h1>Kết nối GitHub</h1><p>Tìm repository, xem trạng thái Pages và nhập dự án vào Dashboard.</p></div><b class="githubLabel"><i data-lucide="github"></i> GitHub REST API</b></div>
+        <div class="columns gitcols">
+          <div class="panel formpanel">
+            <h2>Khám phá repository</h2>
+            <p>Nhập tài khoản GitHub để lấy danh sách repository.</p>
+            <label>Tên tài khoản GitHub</label>
+            <input id="ghOwner" value="huytest2026" placeholder="username">
+            <label>Personal Access Token <em>(tùy chọn – chỉ cần cho repository riêng tư)</em></label>
+            <input id="ghToken" type="password" placeholder="GitHub token">
+            <div class="security">♢ Token chỉ giữ trong bộ nhớ trang hiện tại, không lưu vào localStorage hay file mã nguồn. Chỉ dùng token có quyền đọc cần thiết.</div>
+            <button class="primary" id="fetchRepos">↻ Lấy danh sách repository</button>
+            <button class="secondary" id="clearToken">Xóa token</button>
+            <p id="ghStatus" class="status">Có thể tải repository công khai mà không cần token.</p>
+          </div>
+          <div class="panel infopanel">
+            <h3>Cách hoạt động</h3>
+            <ol><li>Nhập username GitHub.</li><li>Nhấn lấy danh sách repository.</li><li>Chọn dự án muốn thêm vào Dashboard.</li><li>Kiểm tra URL ứng dụng trước khi lưu.</li></ol>
+            <p><b>Lưu ý:</b> Repository không bật Pages vẫn thêm được, nhưng cần nhập URL triển khai riêng, ví dụ Apps Script Web App.</p>
+            <a href="https://docs.github.com/en/rest/repos/repos#list-repositories-for-a-user" target="_blank" rel="noopener">Tài liệu GitHub API ↗</a>
+          </div>
+        </div>
+        <div id="repoTools" class="repoTools" hidden><h2>Repository tìm thấy <span id="repoCount"></span></h2><input id="repoSearch" placeholder="Lọc repository..."></div>
+        <div id="repoList" class="repoList"></div>
+      </section>
+
+      <section class="page" id="page-manage">
+        <div class="heading"><div><small>WORKSPACE ADMIN</small><h1>Quản lý ứng dụng</h1><p>Chỉnh sửa đường dẫn, danh mục và trạng thái hiển thị.</p></div><button class="primary" id="addManage">＋ Thêm ứng dụng</button></div>
+        <div class="panel tablewrap">
+          <table><thead><tr><th>ỨNG DỤNG</th><th>DANH MỤC</th><th>NGUỒN</th><th>TRẠNG THÁI</th><th>THAO TÁC</th></tr></thead><tbody id="manageRows"></tbody></table>
+          <div id="manageEmpty" class="empty">Chưa có ứng dụng.</div>
+        </div>
+        <div class="panel backup">
+          <div><b>Sao lưu danh mục</b><p>Xuất hoặc nhập danh mục ứng dụng bằng JSON.</p></div>
+          <div><button class="secondary" id="exportJson">↓ Xuất JSON</button><label class="secondary filebtn">↑ Nhập JSON<input id="importJson" type="file" accept=".json,application/json" hidden></label></div>
+        </div>
+      </section>
+
+      <footer>© 2026 DIGITAL WORKSPACE <span>SỐ HÓA CÔNG VIỆC · KẾT NỐI VÀ ĐIỀU HÀNH</span></footer>
+    </main>
+  </div>
+
+  <div class="overlay" id="modal" hidden>
+    <form class="modal" id="appForm">
+      <div class="modalhead"><div><small>APPLICATION CONFIGURATION</small><h2 id="modalTitle">Thêm ứng dụng</h2></div><button type="button" class="icon" id="closeModal">✕</button></div>
+      <input type="hidden" id="editId">
+      <div class="formgrid">
+        <label>Tên ứng dụng *<input id="fName" required maxlength="80"></label>
+        <label class="wide">URL ứng dụng *<input id="fUrl" type="url" required placeholder="https://..."></label>
+        <label>Danh mục<select id="fCat"><option value="infrastructure">Quản lý hạ tầng</option><option value="assets">Quản lý tài sản</option><option value="education">Đào tạo – học tập</option><option value="personal">Tiện ích cá nhân</option><option value="other">Khác</option></select></label>
+        <label>Nguồn<select id="fSource"><option value="manual">Thủ công</option><option value="github">GitHub</option><option value="apps-script">Google Apps Script</option></select></label>
+        <label>Biểu tượng<select id="fIcon"><option value="app-window">Ứng dụng</option><option value="network">Hạ tầng</option><option value="package">Tài sản</option><option value="graduation-cap">Đào tạo</option><option value="users">Cá nhân</option><option value="map">Bản đồ</option><option value="qr-code">QR</option><option value="workflow">Quy trình</option></select></label>
+        <label>Cách mở<select id="fMode"><option value="tab">Tab mới</option><option value="same">Tab hiện tại</option></select></label>
+        <label class="wide">Mô tả<textarea id="fDesc" rows="2"></textarea></label>
+        <label class="wide">Repository URL<input id="fRepo" placeholder="https://github.com/owner/repo"></label>
+      </div>
+      <div class="checks">
+        <label><input id="fEnabled" type="checkbox" checked> Hiển thị trên Dashboard</label>
+        <label><input id="fFavorite" type="checkbox"> Yêu thích</label>
+      </div>
+      <div class="modalactions"><button type="button" class="secondary" id="cancelModal">Hủy</button><button class="primary" type="submit">Lưu ứng dụng</button></div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
