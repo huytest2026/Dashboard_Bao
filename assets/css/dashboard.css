@@ -10,3 +10,91 @@
 @media(max-width:1050px){.sidebar{width:210px}main{margin-left:210px;padding:0 18px}.topbar{margin:0 -18px;padding:0 18px}.columns{grid-template-columns:1fr}.activity{display:grid;grid-template-columns:1fr 1fr;gap:10px}.callout{margin:0}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.25s;width:250px}.sidebar.open{transform:translateX(0)}main{margin-left:0;padding:0 12px}.topbar{margin:0 -12px;padding:0 12px;height:52px}.mobile{display:block}.crumb{margin-right:auto;margin-left:8px}.topright{gap:6px}.topright span{display:none}.topright input{width:125px}.page{padding-top:15px}.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:19px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stats article{padding:10px 12px}.stats b{font-size:19px}.activity{display:block}.callout{margin-top:10px}.cards,.repoList{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{flex-wrap:wrap}.toolbar input{max-width:none;flex-basis:100%}.toolbar select{flex:1;min-width:0}.gitcols{grid-template-columns:1fr}.repoTools{align-items:flex-start;flex-direction:column;gap:8px}.backup{align-items:flex-start;flex-direction:column;gap:8px}}
 @media(max-width:430px){.cards,.repoList{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.wide{grid-column:span 1}.checks{flex-direction:column;gap:6px}.topright input{width:105px}footer span{display:none}.heading h1{font-size:18px}}
+/* 1. Bóng đa lớp & viền tinh tế hơn cho thẻ */
+.stats article, .panel {
+    box-shadow: 0 1px 2px rgba(16, 36, 71, 0.04), 0 8px 24px rgba(16, 36, 71, 0.05) !important;
+    border-color: #dce6f2 !important;
+}
+
+.appcard {
+    background: #ffffff !important;
+    border: 1px solid #e2ebf5 !important;
+    box-shadow: 0 1px 2px rgba(16, 36, 71, 0.03);
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+.appcard:hover {
+    transform: translateY(-3px) !important;
+    border-color: #7ab3f5 !important;
+    box-shadow: 0 4px 12px rgba(40, 120, 229, 0.08), 0 12px 24px rgba(16, 36, 71, 0.06) !important;
+}
+
+/* Đổi thanh màu trên đỉnh thẻ thành dải gradient mượt khi hover */
+.appcard:before {
+    height: 3px !important;
+    opacity: 0.35 !important;
+    transition: opacity 0.2s ease;
+}
+.appcard:hover:before {
+    opacity: 1 !important;
+}
+
+/* 2. Biến chữ nguồn ("Thủ công", "GitHub"...) thành Badge chuyên nghiệp */
+.appbottom small {
+    background: #f1f5fb;
+    color: #526885 !important;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    border: 1px solid #e2eaf4;
+}
+
+/* Nút "Mở ứng dụng" dạng nút nhỏ gọn có nền nhẹ */
+.appbottom a {
+    background: #eff6ff;
+    color: #1d6ce0 !important;
+    padding: 3px 8px;
+    border-radius: 6px;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.appbottom a:hover {
+    background: #2878e5;
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+/* 3. Biến cột Truy cập gần đây thành dạng Timeline dọc */
+#recentMini {
+    position: relative;
+}
+.recentitem {
+    position: relative;
+    border-bottom: none !important;
+    padding: 7px 4px !important;
+    border-radius: 8px;
+    transition: background 0.15s ease;
+}
+.recentitem:hover {
+    background: #f4f8fe;
+}
+.recentitem:not(:last-child):after {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 30px;
+    bottom: -7px;
+    width: 1.5px;
+    background: #e2eaf4;
+}
+.recentitem > i {
+    position: relative;
+    z-index: 1;
+    border: 1px solid #d8e7fb;
+}
+
+/* 4. Bấm vào cả thẻ ứng dụng cảm giác mượt hơn */
+.appcard h3 {
+    font-weight: 700;
+    letter-spacing: -0.2px;
+}
