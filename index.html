@@ -262,6 +262,34 @@
     @media (max-width: 700px) { .sidebar { transform: translateX(-100%); transition: 0.25s; width: 245px; } .sidebar.open { transform: translateX(0); } main { margin-left: 0; padding: 0 12px; } .topbar { margin: 0 -12px; padding: 0 12px; height: 50px; } .mobile { display: block; } .stats { grid-template-columns: repeat(2, 1fr); } .cards, .repoList { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 430px) { .cards, .repoList, .formgrid { grid-template-columns: 1fr; } .wide { grid-column: span 1; } }
   </style>
+  <style>
+    /* ===== THẺ GỌN + MÀU THEO DANH MỤC ===== */
+    .cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 8px; }
+    .appcard { --c: 56, 189, 248; display: grid; grid-template-columns: 30px minmax(0, 1fr) 22px; grid-template-rows: auto auto auto; column-gap: 8px; align-content: start;
+      padding: 9px 10px 7px 12px; background: linear-gradient(135deg, rgba(var(--c), .17), #152744 65%); border: 1px solid rgba(var(--c), .45); }
+    .appcard:has(.appicon.assets) { --c: 52, 211, 153; }
+    .appcard:has(.appicon.education) { --c: 167, 139, 250; }
+    .appcard:has(.appicon.personal) { --c: 251, 191, 36; }
+    .appcard:has(.appicon.other) { --c: 251, 113, 133; }
+    .appcard:before { inset: 0 auto 0 0; width: 4px; height: auto; background: rgb(var(--c)); }
+    .appcard:hover { border-color: rgb(var(--c)); }
+    .appcard .apphead { display: contents; }
+    .appcard .appicon { grid-area: 1 / 1; width: 30px; height: 30px; background: rgba(var(--c), .2); color: rgb(var(--c)); border-color: rgba(var(--c), .4); }
+    .appcard h3 { grid-area: 1 / 2; align-self: center; margin: 0; font-size: 12.5px; }
+    .appcard .star { grid-area: 1 / 3; align-self: center; width: 22px; height: 22px; position: relative; z-index: 2; }
+    .appcard p { grid-area: 2 / 1 / 3 / 4; -webkit-line-clamp: 1; min-height: 0; margin-top: 5px; }
+    .appcard .appbottom { grid-area: 3 / 1 / 4 / 4; margin-top: 6px; padding-top: 5px; }
+    .appcard .appbottom small { background: none; border: 0; padding: 0; }
+    .appcard .appbottom a { color: rgb(var(--c)); }
+    .appcard .appbottom a::after { content: ''; position: absolute; inset: 0; } /* bấm cả thẻ để mở */
+    .appcard .appactions { position: absolute; left: 10px; bottom: 5px; margin: 0; z-index: 2; opacity: 0; pointer-events: none; background: #152744; padding-right: 6px; }
+    .appcard:hover .appactions, .appcard:focus-within .appactions { opacity: 1; pointer-events: auto; }
+    @media (hover: none) { .appcard .appactions { position: static; grid-column: 1 / 4; opacity: 1; pointer-events: auto; background: none; margin-top: 5px; } }
+    .stats article { padding: 8px 12px; display: grid; grid-template-columns: 1fr auto; align-items: center; }
+    .stats b { grid-area: 1 / 2 / 3 / 3; margin: 0; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 9px; font-size: 10px; color: #cbd5e1; }
+    .legend span::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; background: rgb(var(--c)); }
+  </style>
 </head>
 <body>
   <div class="shell">
@@ -293,7 +321,7 @@
         <button id="menuBtn" class="mobile icon"><i data-lucide="menu"></i></button>
         <div class="crumb">Digital Workspace <span>›</span> <b id="crumb">Tổng quan</b></div>
         <div class="topright">
-          <input id="globalSearch" placeholder="⌕  Tìm ứng dụng..." />
+          <input id="globalSearch" type="search" autocomplete="off" placeholder="⌕  Tìm ứng dụng..." />
           <span id="today"></span>
         </div>
       </header>
@@ -321,7 +349,8 @@
               <div><small>YOUR WORKSPACE</small><h2>Truy cập nhanh</h2></div>
               <button class="linkbtn" data-goto="apps">Xem tất cả →</button>
             </div>
-            <div id="quick" class="cards"></div>
+            <div class="legend"><span style="--c:56,189,248">Hạ tầng</span><span style="--c:52,211,153">Tài sản</span><span style="--c:167,139,250">Đào tạo – học tập</span><span style="--c:251,191,36">Cá nhân</span><span style="--c:251,113,133">Khác</span></div>
+<div id="quick" class="cards"></div>
             <div id="quickEmpty" class="empty" hidden>Chưa có ứng dụng. Hãy thêm ứng dụng hoặc kết nối GitHub.</div>
           </section>
 
@@ -360,13 +389,15 @@
             <option value="apps-script">Apps Script</option>
           </select>
         </div>
-        <div id="allApps" class="cards"></div>
+        <div class="legend"><span style="--c:56,189,248">Hạ tầng</span><span style="--c:52,211,153">Tài sản</span><span style="--c:167,139,250">Đào tạo – học tập</span><span style="--c:251,191,36">Cá nhân</span><span style="--c:251,113,133">Khác</span></div>
+<div id="allApps" class="cards"></div>
         <div id="allEmpty" class="empty" hidden>Không tìm thấy ứng dụng phù hợp.</div>
       </section>
 
       <section class="page" id="page-favorites">
         <div class="heading"><div><small>YOUR SHORTCUTS</small><h1>Ứng dụng yêu thích</h1><p>Các ứng dụng được ghim để truy cập nhanh.</p></div></div>
-        <div id="favApps" class="cards"></div>
+        <div class="legend"><span style="--c:56,189,248">Hạ tầng</span><span style="--c:52,211,153">Tài sản</span><span style="--c:167,139,250">Đào tạo – học tập</span><span style="--c:251,191,36">Cá nhân</span><span style="--c:251,113,133">Khác</span></div>
+<div id="favApps" class="cards"></div>
         <div id="favEmpty" class="empty" hidden>Chưa có ứng dụng yêu thích.</div>
       </section>
 
@@ -444,5 +475,145 @@
 
   <div id="toast" class="toast"></div>
   <script src="assets/js/app.js"></script>
+  <style>
+    .legend { display: none; }
+    .cards.dw-host { display: flex; flex-wrap: wrap; gap: 0 14px; align-items: flex-start; }
+    .dw-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 9px; align-items: center; }
+    .dw-bar button { --c: 148, 163, 184; font: inherit; font-size: 10.5px; color: #e2e8f0; background: #0f1d33; border: 1px solid rgba(var(--c), .5); border-radius: 20px; padding: 4px 11px; cursor: pointer; }
+    .dw-bar button.on { background: rgba(var(--c), .3); border-color: rgb(var(--c)); font-weight: 700; }
+    .dw-bar .dw-view { margin-left: auto; }
+    .dw-group { margin-bottom: 10px; min-width: min(100%, 190px); max-width: 100%; flex: var(--n) 1 calc(min(var(--n), 4) * 215px); }
+    body.dw-icons .dw-group { flex: var(--n) 1 calc(min(var(--n), 8) * 100px); }
+    .dw-head { display: flex; align-items: center; gap: 7px; width: 100%; background: none; border: 0; border-bottom: 1px solid rgba(var(--c), .4); color: rgb(var(--c)); font: inherit; font-size: 11.5px; font-weight: 800; padding: 3px 0 5px; margin-bottom: 7px; cursor: pointer; }
+    .dw-head span { background: rgba(var(--c), .2); border-radius: 10px; padding: 0 7px; font-size: 10px; }
+    .dw-group.closed > .cards { display: none; }
+    .appcard[draggable="true"] { cursor: grab; }
+    .appcard.dw-drag { opacity: .4; }
+    body.dw-icons .dw-group > .cards { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+    body.dw-icons .appcard { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 10px 5px; }
+    body.dw-icons .appcard .appicon { width: 42px; height: 42px; border-radius: 12px; }
+    body.dw-icons .appcard .appicon svg { width: 21px; }
+    body.dw-icons .appcard h3 { width: 100%; overflow-wrap: anywhere; white-space: normal; font-size: 11px; line-height: 1.3; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    body.dw-icons .appcard p, body.dw-icons .appcard .appactions, body.dw-icons .appcard .appbottom small { display: none; }
+    body.dw-icons .appcard .appbottom { border: 0; margin: 0; padding: 0; height: 0; }
+    body.dw-icons .appcard .appbottom a { font-size: 0; }
+    body.dw-icons .appcard .star { position: absolute; top: 3px; right: 3px; opacity: 0; }
+    body.dw-icons .appcard:hover .star, body.dw-icons .appcard .star.on { opacity: 1; }
+  </style>
+  <script>
+  (function () {
+    const CATS = { infrastructure: ['Quản lý hạ tầng', '56, 189, 248'], assets: ['Quản lý tài sản', '52, 211, 153'], education: ['Đào tạo – học tập', '167, 139, 250'], personal: ['Tiện ích cá nhân', '251, 191, 36'], other: ['Khác', '251, 113, 133'] };
+    const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (_) { return d; } };
+    const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+    const hosts = ['quick', 'allApps', 'favApps'].map(id => document.getElementById(id)).filter(Boolean);
+    let filter = 'all', order = get('dw_order', []), closed = get('dw_closed', []), dragged = null;
+
+    const catOf = card => Object.keys(CATS).find(k => card.querySelector('.appicon')?.classList.contains(k)) || 'infrastructure';
+    const nameOf = card => card.querySelector('h3')?.textContent.trim() || '';
+    const rank = card => { const i = order.indexOf(nameOf(card)); return i < 0 ? 1e6 : i; };
+    const watch = new MutationObserver(() => arrange());
+
+    function arrange() {
+      watch.disconnect();
+      hosts.forEach(host => {
+        const cards = [...host.querySelectorAll('.appcard')].sort((a, b) => rank(a) - rank(b));
+        host.classList.add('dw-host');
+        host.replaceChildren();
+        Object.entries(CATS).forEach(([key, [label, color]]) => {
+          const list = cards.filter(c => catOf(c) === key);
+          if (!list.length) return;
+          const group = document.createElement('div');
+          group.className = 'dw-group' + (closed.includes(key) ? ' closed' : '');
+          group.dataset.cat = key;
+          group.style.setProperty('--c', color);
+          group.style.setProperty('--n', list.length);
+          group.hidden = filter !== 'all' && filter !== key;
+          group.innerHTML = `<button type="button" class="dw-head" aria-expanded="${!closed.includes(key)}">${closed.includes(key) ? '▸' : '▾'} ${label} <span>${list.length}</span></button><div class="cards"></div>`;
+          list.forEach(card => {
+            card.draggable = true;
+            card.querySelectorAll('a').forEach(a => a.draggable = false);
+            group.lastChild.appendChild(card);
+          });
+          host.appendChild(group);
+        });
+        bar(host, cards);
+      });
+      hosts.forEach(h => watch.observe(h, { childList: true }));
+    }
+
+    // Thanh lọc nhanh + đổi chế độ xem
+    function bar(host, cards) {
+      let el = host.previousElementSibling;
+      if (!el?.classList.contains('dw-bar')) {
+        el = document.createElement('div');
+        el.className = 'dw-bar';
+        host.before(el);
+      }
+      const chip = (key, label, color, n) => `<button type="button" data-f="${key}" class="${filter === key ? 'on' : ''}" style="--c:${color}">${label} (${n})</button>`;
+      el.innerHTML = chip('all', 'Tất cả', '148, 163, 184', cards.length)
+        + Object.entries(CATS).map(([k, [label, color]]) => chip(k, label, color, cards.filter(c => catOf(c) === k).length)).join('')
+        + `<button type="button" class="dw-view">${document.body.classList.contains('dw-icons') ? '☰ Dạng thẻ' : '▦ Dạng biểu tượng'}</button>`;
+    }
+
+    document.addEventListener('click', e => {
+      const chip = e.target.closest('.dw-bar button');
+      const head = e.target.closest('.dw-head');
+      if (chip?.dataset.f) { filter = chip.dataset.f; arrange(); }
+      else if (chip) { set('dw_icons', document.body.classList.toggle('dw-icons')); arrange(); }
+      else if (head) {
+        const key = head.parentElement.dataset.cat;
+        closed = closed.includes(key) ? closed.filter(k => k !== key) : [...closed, key];
+        set('dw_closed', closed);
+        arrange();
+      }
+    });
+
+    // Kéo thả để đổi thứ tự trong cùng nhóm
+    document.addEventListener('dragstart', e => {
+      dragged = e.target.closest?.('.appcard') || null;
+      if (!dragged) return;
+      e.dataTransfer.setData('text/plain', nameOf(dragged));
+      dragged.classList.add('dw-drag');
+    });
+    const target = e => { const t = e.target.closest?.('.appcard'); return dragged && t && t !== dragged && t.parentElement === dragged.parentElement ? t : null; };
+    document.addEventListener('dragover', e => { if (target(e)) e.preventDefault(); });
+    document.addEventListener('drop', e => {
+      const t = target(e);
+      if (!t) return;
+      e.preventDefault();
+      const list = [...t.parentElement.children];
+      const forward = list.indexOf(dragged) < list.indexOf(t);
+      const names = list.map(nameOf).filter(n => n !== nameOf(dragged));
+      names.splice(names.indexOf(nameOf(t)) + (forward ? 1 : 0), 0, nameOf(dragged));
+      order = [...order.filter(n => !names.includes(n)), ...names];
+      set('dw_order', order);
+      arrange();
+    });
+    document.addEventListener('dragend', () => { dragged?.classList.remove('dw-drag'); dragged = null; });
+
+    // Phím / để tìm, Enter mở kết quả đầu tiên
+    const search = document.getElementById('globalSearch');
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+        e.preventDefault();
+        search.focus();
+        search.select();
+        return;
+      }
+      if (e.key !== 'Enter' || e.target !== search || e.isComposing) return;
+      const plain = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+      const q = plain(search.value.trim());
+      if (!q) return;
+      const all = [...document.querySelectorAll('.appcard')];
+      const shown = c => c.offsetParent !== null;
+      const hit = all.find(c => shown(c) && plain(nameOf(c)).includes(q)) || all.find(c => plain(nameOf(c)).includes(q)) || all.find(c => shown(c) && plain(c.textContent).includes(q));
+      hit?.querySelector('.appbottom a')?.click();
+    });
+    search.placeholder = '⌕  Tìm ứng dụng... (phím /)';
+
+    document.body.classList.toggle('dw-icons', get('dw_icons', false) === true);
+    arrange();
+  })();
+  </script>
 </body>
 </html>
